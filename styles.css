@@ -20,26 +20,44 @@ body {
     display: grid;
     place-items: center;
 }
-
+.account {
+    width: 100%;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    align-items: center;
+}
+.center-container {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    width: 300px;  
+}
 .form-container {
     display: grid;
     grid-template-rows: auto 1fr auto;
     width: 300px;
 }
-
+.icon-container {
+    width: 150px;
+    height: 150px;
+    background-color: var(--text-input-field);
+    border-radius: 50%;
+    display: flex;
+    justify-self: center;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+}
+.icon {
+    width: 90px;
+    height: auto;
+    object-fit: contain;
+}
 .logo {
     width: 150px;
     margin-bottom: 48px;
     justify-self: center;
     display: none;
-}
-.icon {
-    width: 80px;
-    background-color: var(--text-input-field);
-    padding: 10%;
-    border-radius: 50%;
-    justify-self: center;
-    margin-bottom: 32px;
 }
 .title {
     font-size: var(--lg);
@@ -54,9 +72,21 @@ body {
     margin-bottom: 32px;
     text-align: center;
 }
+.link {
+    color: var(--red);
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+}
 .form {
     display: flex;
     flex-direction: column;
+    flex-grow: 0;
+}
+.account-form {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 .label {
     font-size: var(--sm);
@@ -76,20 +106,66 @@ body {
     background-color: var(--red);
     border-radius: 8px;
     border: none;
-    color: var(--white);
     width: 100%;
     cursor: pointer;
+    color: var(--white);
     font-size: var(--md);
     font-weight: bold;
-    height: 50px;
+}
+.secondary-button {
+    background-color: var(--white);
+    border-radius: 8px;
+    border: 1px solid var(--red);
+    width: 100%;
+    cursor: pointer;
+    color: var(--red);
+    font-size: var(--md);
+    font-weight: bold;
 }
 .login-button {
     margin-top: 14px;
-    margin-bottom: 30px;
-} 
+    margin-bottom: 24px;
+    text-align: center;
+    text-decoration: none;
+    padding: 16px 0px;
+}
+.sigup-button {
+    margin-top: 54px;
+    margin-bottom: 50px;
+    text-align: center;
+    text-decoration: none;
+    padding: 16px 0px;
+}
+.create-button {
+    margin-top: 24px;
+    width: 100%;
+    background-color: #e32c2e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.form-content {
+    display: flex;
+    flex-direction: column;
+}
 
 @media (max-width: 640px) {
     .logo {
         display: block;
+    }
+    .account {
+        align-items: start;
+        padding: 32px 0; 
+        box-sizing: border-box;
+    }
+    .form-container {
+        height: 100%;
+    }
+    .create-button {
+        margin-top: auto; 
     }
 }
