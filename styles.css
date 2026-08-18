@@ -7,6 +7,9 @@
     --sm: 14px;
     --md: 16px;
     --lg: 18px;
+    --card-size: 200px;
+    --menu-desktop-padding: 18px;
+    --menu-mobile-padding: 20px;
 }
 
 body {
@@ -153,6 +156,103 @@ body {
     flex-direction: column;
 }
 
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--card-size));
+    gap: 26px;
+    place-content: center;
+}
+.product-card {
+    width: var(--card-size);
+}
+.product-card img {
+    width: var(--card-size);
+    height: var(--card-size);
+    border-radius: 20px;
+    object-fit: cover;
+}
+.product-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+.product-info figure {
+    margin: 0;
+}
+.product-info figure img {
+    width: 35px;
+    height: 35px;
+}
+.product-info div p:nth-child(1) {
+    font-weight: bold;
+    font-size: var(--md);
+    margin-top: 0;
+    margin-bottom: 4px;
+}
+.product-info div p:nth-child(2) {
+    font-size: var(--sm);
+    margin-top: 0;
+    margin-bottom: 0;
+    color: var(--silver);
+}
+.menu-desktop {
+    width: 150px;
+    font-weight: bold;
+    border: 1px solid var(--silver);
+    border-radius: 5px;
+}
+.menu-desktop ul {
+    list-style: none;
+    padding: 20px;
+    margin: 0;
+    text-align: right;
+}
+.menu-desktop ul li {
+    margin: 0;
+    padding-bottom: 18px;
+    a {
+       color: var(--black);
+       text-decoration: none;
+    }
+}
+.menu-desktop ul li:last-child {
+    padding-top: 20px;
+    padding-bottom: 0;
+    border-top: 1px solid var(--silver);
+    a {
+       color: var(--silver); 
+    }
+}
+
+.menu-mobile {
+    font-weight: bold;
+    padding: 30px;
+}
+.menu-mobile ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.menu-mobile ul:nth-child(1) {
+    border-bottom: 1px solid var(--silver);
+    padding-bottom: var(--menu-mobile-padding);
+}
+.menu-mobile ul li {
+    margin-top: var(--menu-mobile-padding);
+    padding: 0;
+    a {
+       color: var(--black);
+       text-decoration: none;
+    }
+    p {
+        color: var(--silver);
+    }
+}
+.menu-mobile ul:last-child a{
+    color: var(--red);
+}
+
 @media (max-width: 640px) {
     .logo {
         display: block;
@@ -167,5 +267,13 @@ body {
     }
     .create-button {
         margin-top: auto; 
+    }
+
+    :root {
+        --card-size:140px
+    }
+    .product-info figure img {
+    width: 30px;
+    height: 30px;
     }
 }
